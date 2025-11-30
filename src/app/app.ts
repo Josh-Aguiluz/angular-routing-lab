@@ -1,11 +1,13 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { RouterOutlet, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-root',
+  standalone: true, // <--- MUST BE HERE
+  imports: [RouterOutlet, RouterLink], // <--- MUST BE HERE
   templateUrl: './app.html',
-  standalone: false,
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('angular-routing-lab');
+  title = 'angular-routing-lab';
 }
